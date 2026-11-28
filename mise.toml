@@ -4,4 +4,4 @@
 # `packageManager` for pnpm) and any pnpm on PATH enforces them itself.
 [tools]
 node = "24.14.0"
-pnpm = "10.28.2"
+pnpm = "11.22.0"

@@ -47,7 +47,7 @@ Inside `apps/emdash-desktop/`:
 ## Build & Development Commands
 
 The only prerequisite is any `pnpm` on PATH: the root `package.json` pins
-`packageManager: pnpm@10.28.2` and `devEngines.runtime` node `24.14.0` with
+`packageManager: pnpm@11.22.0` and `devEngines.runtime` node `24.14.0` with
 `onFail: "download"`, so pnpm provisions the pinned toolchain itself (no nvm or
 corepack). The committed `mise.toml` is an optional convenience for mise users.
 Root scripts are powered by Nx and run package targets in dependency order with
@@ -247,8 +247,9 @@ pnpm run test
 - This checkout does not define repo-local Dependabot config, CODEOWNERS, or SECURITY.md;
   do not assume extra repository-owned security automation beyond the workflows present
   in `.github/workflows/`.
-- Dependency changes must keep `pnpm-lock.yaml` in sync, preserve `packageManager` and
-  `pnpm.onlyBuiltDependencies`, and avoid introducing new install scripts or native
+- Dependency changes must keep `pnpm-lock.yaml` in sync, preserve `packageManager` and the
+  `allowBuilds` map in `pnpm-workspace.yaml` (pnpm 11 fails installs on unlisted build
+  scripts), and avoid introducing new install scripts or native
   builds without explicit review.
 - CI installs with `pnpm install --frozen-lockfile --ignore-scripts` in
   `.github/workflows/code-consistency-check.yml`; changes that rely on install-time
