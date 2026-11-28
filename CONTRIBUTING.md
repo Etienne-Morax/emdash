@@ -17,7 +17,7 @@ and the conventions contributors should follow before opening a PR.
   - Docker, when working on remote development infrastructure
 
 That is the whole toolchain requirement. `package.json` pins both the package
-manager (`packageManager: pnpm@10.28.2`) and the Node runtime
+manager (`packageManager: pnpm@11.22.0`) and the Node runtime
 (`devEngines.runtime` with `onFail: "download"`), so any pnpm on PATH swaps
 itself to the pinned version and provisions the pinned Node — checksummed in
 `pnpm-lock.yaml` — when it runs in this repo. You do not need nvm, corepack, or

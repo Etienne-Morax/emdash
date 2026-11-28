@@ -112,6 +112,11 @@ exec(`pnpm --filter @emdash/emdash-desktop deploy --legacy --prod ${deployDir}`,
   cwd: workspaceRoot,
   echo: true,
 });
+// Anchor the deploy dir as its own pnpm workspace root. It lives under the repo root, so
+// pnpm 11 would otherwise resolve the repo workspace from it and `pnpm list` (which
+// electron-builder uses to collect modules) would point at the repo's node_modules instead
+// of the deployed production tree.
+writeFileSync(join(deployDir, 'pnpm-workspace.yaml'), 'packages: []\n');
 
 verifyLanguageServerAssets(deployDir);
 

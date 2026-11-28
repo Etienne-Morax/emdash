@@ -1,3 +1,50 @@
 packages:
   - 'apps/*'
   - 'packages/**'
+
+# Electron native modules expect a flat node_modules (was `node-linker=hoisted` in .npmrc,
+# which pnpm 11 only reads for auth/registry settings).
+nodeLinker: hoisted
+
+# pnpm 11 defaults this to `install`, which makes `pnpm run`/`pnpm exec` re-run an install when
+# it considers node_modules stale. After `pnpm deploy` (release packaging) that check attempts a
+# production-only reinstall of the workspace. Keep the pnpm 10 behaviour.
+verifyDepsBeforeRun: false
+
+# Packages allowed (true) or explicitly denied (false) to run install scripts. pnpm 11
+# fails the install when a dependency with build scripts is missing from this map.
+allowBuilds:
+  better-sqlite3: true
+  core-js: true
+  electron: true
+  esbuild: true
+  node-pty: true
+  nx: true
+  protobufjs: true
+  sqlite3: true
+  # Build scripts these packages ship were already skipped under pnpm 10 (not listed in
+  # onlyBuiltDependencies); pnpm 11 requires the denial to be explicit.
+  '@parcel/watcher': false
+  cpu-features: false
+  electron-winstaller: false
+  ssh2: false
+  unrs-resolver: false
+
+patchedDependencies:
+  ssh2@1.17.0: patches/ssh2@1.17.0.patch
+
+ignoredOptionalDependencies:
+  - '@anthropic-ai/claude-agent-sdk-darwin-arm64'
+  - '@anthropic-ai/claude-agent-sdk-darwin-x64'
+  - '@anthropic-ai/claude-agent-sdk-linux-arm64'
+  - '@anthropic-ai/claude-agent-sdk-linux-arm64-musl'
+  - '@anthropic-ai/claude-agent-sdk-linux-x64'
+  - '@anthropic-ai/claude-agent-sdk-linux-x64-musl'
+  - '@anthropic-ai/claude-agent-sdk-win32-arm64'
+  - '@anthropic-ai/claude-agent-sdk-win32-x64'
+  - '@openai/codex-darwin-arm64'
+  - '@openai/codex-darwin-x64'
+  - '@openai/codex-linux-arm64'
+  - '@openai/codex-linux-x64'
+  - '@openai/codex-win32-arm64'
+  - '@openai/codex-win32-x64'
